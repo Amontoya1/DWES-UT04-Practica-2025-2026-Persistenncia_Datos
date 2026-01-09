@@ -1,0 +1,24 @@
+# Entorno virtual
+venv/
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Configuración local sensible
+.env
+*.sqlite3
+
+# Logs y archivos temporales
+*.log
+*.pot
+*.py[cod]
+
+# Django migrations (opcional: subirlas si quieres tener un historial)
+# **/migrations/*.py
+# !**/migrations/__init__.py
+
+# VS Code
+.vscode/
