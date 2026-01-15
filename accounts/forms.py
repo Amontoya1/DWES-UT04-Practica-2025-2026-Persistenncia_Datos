@@ -8,4 +8,9 @@ class RegisterForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ['username', 'email', 'password', 'is_student', 'is_teacher']
+        fields = [
+            'username',
+            'email',
+            'password',
+            'role',
+        ]
