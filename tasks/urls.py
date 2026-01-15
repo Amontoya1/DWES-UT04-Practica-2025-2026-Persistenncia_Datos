@@ -1,8 +1,8 @@
 from django.urls import path
-from . import views
+from .views import task_list, create_task, pending_validation
 
 urlpatterns = [
-    path('', views.task_list, name='task_list'),
-    path('create/', views.task_create, name='task_create'),
-    path('<int:task_id>/complete/', views.task_complete, name='task_complete'),
+    path('', task_list, name='task_list'),
+    path('new/', create_task, name='create_task'),
+    path('validate/', pending_validation, name='pending_validation'),
 ]
