@@ -1,8 +1,11 @@
+
 from django.urls import path
-from .views import task_list, create_task, pending_validation
+from . import views
 
 urlpatterns = [
-    path('', task_list, name='task_list'),
-    path('new/', create_task, name='create_task'),
-    path('validate/', pending_validation, name='pending_validation'),
+    path('', views.task_list, name='task_list'),  # Listado de tareas
+    path('crear/', views.task_create, name='task_create'),  # Crear tarea
+    path('completar/<int:task_id>/', views.complete_task, name='complete_task'),  # Alumno completa
+    path('validar/<int:task_id>/', views.validate_task, name='validate_task'),  # Profesor valida
+    path('pendientes/', views.pending_validation, name='pending_validation'),  # Tareas a validar
 ]

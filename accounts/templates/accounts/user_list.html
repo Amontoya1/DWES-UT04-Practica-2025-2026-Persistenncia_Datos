@@ -1,2 +1,14 @@
-<h1>Usuarios</h1>
-{% for u in users %}<p>{{ u.username }} - Estudiante: {{ u.is_student }} Profesor: {{ u.is_teacher }}</p>{% endfor %}
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Listado de usuarios</h2>
+
+<ul>
+    {% for u in users %}
+      <li>{{ u.username }} - {{ u.role }}</li>
+    {% empty %}
+      <li>No hay usuarios registrados.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

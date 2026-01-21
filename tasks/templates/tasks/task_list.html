@@ -1,3 +1,30 @@
-<h1>Mis tareas</h1>
-<a href="{% url 'create_task' %}">Nueva tarea</a>
-{% for t in tasks %}<p>{{ t.title }} ({{ t.task_type }})</p>{% endfor %}
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Tareas de {{ user.username }}</h2>
+
+<a href="{% url 'task_create' %}">➕ Crear tarea</a>
+
+<ul>
+{% for task in tasks %}
+  <li>
+    <strong>{{ task.title }}</strong> ({{ task.get_task_type_display }})
+    — Estado: 
+    {% if task.is_completed %}
+        Completada ✅
+    {% elif task.requires_teacher_validation and task.completed_by_student and not task.validated_by_teacher %}
+        Pendiente de validación 🟡
+    {% else %}
+        Pendiente ⏳
+    {% endif %}
+  </li>
+{% empty %}
+  <p>No hay tareas para mostrar</p>
+{% endfor %}
+</ul>
+
+{% if user.role == "profesor" %}
+  <a href="{% url 'pending_validation' %}">🔎 Ver tareas a validar</a>
+{% endif %}
+
+{% endblock %}

@@ -1,2 +1,23 @@
-<h1>Tareas para validar</h1>
-{% for t in tasks %}<p>{{ t.title }}</p>{% empty %}<p>No hay tareas.</p>{% endfor %}
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Tareas pendientes de validación</h2>
+
+<ul>
+{% for task in tasks %}
+  <li>
+    {{ task.title }} — creada por {{ task.created_by.username }}
+
+    <form action="{% url 'validate_task' task.id %}" method="post">
+      {% csrf_token %}
+      <button type="submit">Validar</button>
+    </form>
+  </li>
+{% empty %}
+  <p>No hay tareas para validar 🎉</p>
+{% endfor %}
+</ul>
+
+<a href="{% url 'task_list' %}">⬅ Volver</a>
+
+{% endblock %}

@@ -1,2 +1,65 @@
-<h1>Nueva tarea</h1>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button>Guardar</button></form>
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Crear nueva tarea</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  {{ form.non_field_errors }}
+
+  <p>
+    {{ form.title.label_tag }}<br>
+    {{ form.title }}<br>
+    {% for error in form.title.errors %}
+      <span style="color:red;">{{ error }}</span>
+    {% endfor %}
+  </p>
+
+  <p>
+    {{ form.description.label_tag }}<br>
+    {{ form.description }}<br>
+    {% for error in form.description.errors %}
+      <span style="color:red;">{{ error }}</span>
+    {% endfor %}
+  </p>
+
+  <p>
+    {{ form.task_type.label_tag }}<br>
+    {{ form.task_type }}<br>
+    {% for error in form.task_type.errors %}
+      <span style="color:red;">{{ error }}</span>
+    {% endfor %}
+  </p>
+
+  <p>
+    {{ form.collaborators.label_tag }}<br>
+    {{ form.collaborators }}<br>
+    {% for error in form.collaborators.errors %}
+      <span style="color:red;">{{ error }}</span>
+    {% endfor %}
+  </p>
+
+  <p>
+    {{ form.requires_teacher_validation.label_tag }}<br>
+    {{ form.requires_teacher_validation }}<br>
+    {% for error in form.requires_teacher_validation.errors %}
+      <span style="color:red;">{{ error }}</span>
+    {% endfor %}
+  </p>
+
+  <p>
+    {{ form.due_date.label_tag }}<br>
+    {{ form.due_date }}<br>
+    {% for error in form.due_date.errors %}
+      <span style="color:red;">{{ error }}</span>
+    {% endfor %}
+    <small>Formato esperado: AAAA-MM-DD</small>
+  </p>
+
+  <button type="submit">Crear tarea</button>
+</form>
+
+<a href="{% url 'task_list' %}">⬅ Volver</a>
+
+{% endblock %}

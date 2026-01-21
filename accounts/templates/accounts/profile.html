@@ -1,3 +1,17 @@
-<h1>Perfil: {{ request.user.username }}</h1>
-<p>Estudiante: {{ request.user.is_student }}</p>
-<p>Profesor: {{ request.user.is_teacher }}</p>
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Mi Perfil</h2>
+
+<p><strong>Usuario:</strong> {{ user.username }}</p>
+<p><strong>Rol:</strong> {{ user.role }}</p>
+
+{% if user.is_student %}
+<p style="color:green;">Eres Alumno</p>
+{% endif %}
+{% if user.is_teacher %}
+<p style="color:blue;">Eres Profesor</p>
+{% endif %}
+
+{% endblock %}
+
